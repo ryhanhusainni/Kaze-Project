@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us — Kaze</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --kaze-green: #163722;
+    --kaze-green-mid: #1BC50C;
+    --kaze-green-light: #C5F0B8;
+    --kaze-green-pale: #EDF9E8;
+    --kaze-gold: #F4DE33;
+    --kaze-gold-light: #FDFBE0;
+    --kaze-dark: #163722;
+    --kaze-text: #111D13;
+    --kaze-muted: #4A6B52;
+    --kaze-border: #C2DFC4;
+    --white: #FFFFFF;
+    --off-white: #F4FAF2;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--kaze-text);
+    background: var(--white);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: #163722;
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 96px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .nav-logo-icon {
+    width: 38px; height: 38px;
+    background: var(--kaze-green);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-logo-icon svg { width: 22px; height: 22px; }
+
+  .nav-logo-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: #ffffff;
+    letter-spacing: -0.3px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.7);
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover, .nav-links a.active { color: #F4DE33; }
+
+  .nav-cta {
+    background: var(--kaze-green) !important;
+    color: var(--white) !important;
+    padding: 10px 22px !important;
+    border-radius: 6px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--kaze-dark) !important; }
+
+  /* ─── PAGE HEADER ─── */
+  .page-header {
+    padding-top: 96px;
+    background: var(--kaze-dark);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page-header-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse 70% 80% at 80% 50%, rgba(30,107,58,0.3) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 5% 60%, rgba(30,107,58,0.12) 0%, transparent 60%);
+  }
+
+  .page-header-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .page-header-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 5% 32px;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: var(--kaze-muted);
+  }
+
+  .breadcrumb a {
+    color: var(--kaze-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .breadcrumb a:hover { color: var(--kaze-green); }
+
+  .breadcrumb-sep { font-size: 12px; }
+
+  .breadcrumb-current { color: var(--kaze-text); font-weight: 500; }
+
+  .page-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 4.5vw, 54px);
+    color: var(--white);
+    line-height: 1.12;
+    letter-spacing: -0.8px;
+    margin-bottom: 18px;
+  }
+
+  .page-subtitle {
+    font-size: 17px;
+    color: rgba(255,255,255,0.55);
+    max-width: 560px;
+    line-height: 1.7;
+  }
+
+  /* ─── SECTION UTILITIES ─── */
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #1A7A10;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1.15;
+    color: var(--kaze-dark);
+    letter-spacing: -0.4px;
+    margin-bottom: 16px;
+  }
+
+  .section-lead {
+    font-size: 16px;
+    color: var(--kaze-muted);
+    line-height: 1.8;
+    max-width: 680px;
+  }
+
+  /* ─── VISION / MISSION / OBJECTIVE ─── */
+  .vmo-section {
+    background: var(--off-white);
+    padding: 80px 5%;
+    padding-top: calc(96px + 48px);
+  }
+
+  .vmo-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .vmo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .vmo-card {
+    background: var(--white);
+    border: 1px solid var(--kaze-border);
+    border-radius: 16px;
+    padding: 36px 30px;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.25s, border-color 0.25s;
+  }
+
+  .vmo-card:hover {
+    box-shadow: 0 8px 32px rgba(29,106,58,0.09);
+    border-color: var(--kaze-green-mid);
+  }
+
+  .vmo-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+  }
+
+  .vmo-card.vision::before { background: var(--kaze-green); }
+  .vmo-card.mission::before { background: #1BC50C; }
+  .vmo-card.objective::before { background: #5AAF7A; }
+
+  .vmo-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #163722;
+    background: #EDF9E8;
+    padding: 5px 12px;
+    border-radius: 100px;
+    display: inline-block;
+    margin-bottom: 18px;
+  }
+
+  .vmo-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    line-height: 1.45;
+    color: var(--kaze-dark);
+  }
+
+  /* ─── ABOUT US ─── */
+  .about-section {
+    background: var(--white);
+    padding: 80px 5%;
+  }
+
+  .about-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .about-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    margin-top: 48px;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 16px;
+    color: var(--kaze-muted);
+    line-height: 1.85;
+    margin-bottom: 18px;
+  }
+
+  .about-text p strong {
+    color: var(--kaze-text);
+    font-weight: 600;
+  }
+
+  .about-text p:last-child { margin-bottom: 0; }
+
+  .conversion-flow {
+    background: var(--kaze-dark);
+    border-radius: 16px;
+    padding: 36px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .flow-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 28px;
+  }
+
+  .flow-step {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+  }
+
+  .flow-step:last-child { border-bottom: none; padding-bottom: 0; }
+  .flow-step:first-of-type { padding-top: 0; }
+
+  .flow-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: #F4DE33;
+    flex-shrink: 0;
+  }
+
+  .flow-step-label {
+    font-size: 15px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.85);
+    flex: 1;
+  }
+
+  .flow-arrow {
+    display: flex;
+    justify-content: center;
+    padding: 4px 0;
+  }
+
+  .flow-arrow svg {
+    color: rgba(255,255,255,0.2);
+    width: 16px; height: 16px;
+  }
+
+  .platform-callout {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.7;
+  }
+
+  .platform-callout strong {
+    color: #F4DE33;
+    display: block;
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+
+  /* ─── COLLAPSIBLE SECTIONS ─── */
+  .collapsible-section {
+    background: var(--off-white);
+    padding: 80px 5%;
+  }
+
+  .collapsible-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 48px;
+  }
+
+  .accordion-item {
+    background: var(--white);
+    border: 1px solid var(--kaze-border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .accordion-item.open {
+    border-color: var(--kaze-green-mid);
+    box-shadow: 0 4px 20px rgba(29,106,58,0.07);
+  }
+
+  .accordion-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 28px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    gap: 20px;
+  }
+
+  .accordion-trigger:hover { background: var(--kaze-green-pale); }
+
+  .accordion-trigger-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1;
+  }
+
+  .accordion-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: var(--kaze-green-pale);
+    border: 1px solid var(--kaze-green-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .accordion-icon svg {
+    width: 18px; height: 18px;
+    color: #163722;
+  }
+
+  .accordion-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--kaze-dark);
+    line-height: 1.3;
+  }
+
+  .accordion-subtitle {
+    font-size: 13px;
+    color: var(--kaze-muted);
+    margin-top: 3px;
+  }
+
+  .accordion-chevron {
+    width: 32px; height: 32px;
+    background: var(--kaze-green-pale);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.3s, background 0.2s;
+  }
+
+  .accordion-item.open .accordion-chevron {
+    transform: rotate(180deg);
+    background: var(--kaze-green-light);
+  }
+
+  .accordion-chevron svg {
+    width: 14px; height: 14px;
+    color: #163722;
+  }
+
+  .accordion-body {
+    display: none;
+    padding: 0 28px 28px;
+    border-top: 1px solid var(--kaze-border);
+  }
+
+  .accordion-item.open .accordion-body { display: block; }
+
+  .accordion-body-inner {
+    padding-top: 24px;
+  }
+
+  /* Body content styles */
+  .acc-prose p {
+    font-size: 15px;
+    color: var(--kaze-muted);
+    line-height: 1.85;
+    margin-bottom: 16px;
+  }
+
+  .acc-prose p:last-child { margin-bottom: 0; }
+
+  .acc-prose strong {
+    color: var(--kaze-text);
+    font-weight: 600;
+  }
+
+  .acc-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 4px;
+  }
+
+  .acc-step {
+    display: flex;
+    gap: 18px;
+    padding-bottom: 24px;
+    position: relative;
+  }
+
+  .acc-step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 17px;
+    top: 36px;
+    bottom: 0;
+    width: 2px;
+    background: var(--kaze-border);
+  }
+
+  .acc-step-num {
+    flex-shrink: 0;
+    width: 36px; height: 36px;
+    background: var(--kaze-green-pale);
+    border: 1.5px solid var(--kaze-green-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--kaze-green);
+    position: relative;
+    z-index: 1;
+  }
+
+  .acc-step-body { padding-top: 5px; }
+
+  .acc-step-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--kaze-dark);
+    margin-bottom: 5px;
+  }
+
+  .acc-step-text {
+    font-size: 14px;
+    color: var(--kaze-muted);
+    line-height: 1.7;
+  }
+
+  .acc-stakeholders {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 8px;
+  }
+
+  .stakeholder-card {
+    background: var(--kaze-green-pale);
+    border: 1px solid var(--kaze-green-light);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+
+  .stakeholder-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--kaze-dark);
+    margin-bottom: 5px;
+  }
+
+  .stakeholder-desc {
+    font-size: 13px;
+    color: var(--kaze-muted);
+    line-height: 1.6;
+  }
+
+  .acc-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 14px;
+  }
+
+  .acc-table th {
+    text-align: left;
+    padding: 10px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #163722;
+    background: #EDF9E8;
+    border: 1px solid var(--kaze-green-light);
+  }
+
+  .acc-table th:first-child { border-radius: 8px 0 0 0; }
+  .acc-table th:last-child { border-radius: 0 8px 0 0; }
+
+  .acc-table td {
+    padding: 12px 14px;
+    color: var(--kaze-muted);
+    border: 1px solid var(--kaze-border);
+    vertical-align: top;
+    line-height: 1.6;
+  }
+
+  .acc-table td:first-child {
+    font-weight: 600;
+    color: var(--kaze-text);
+    width: 38%;
+  }
+
+  .acc-table tr:hover td { background: var(--kaze-green-pale); }
+
+  .acc-platform-layers {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .platform-layer {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--off-white);
+    border: 1px solid var(--kaze-border);
+    border-radius: 10px;
+    padding: 14px 18px;
+  }
+
+  .layer-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #163722;
+    background: #EDF9E8;
+    padding: 4px 12px;
+    border-radius: 100px;
+    white-space: nowrap;
+    min-width: 110px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .layer-desc {
+    font-size: 14px;
+    color: var(--kaze-muted);
+    line-height: 1.5;
+  }
+
+  .acc-sdg-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .sdg-card {
+    background: var(--off-white);
+    border: 1px solid var(--kaze-border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+
+  .sdg-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--kaze-green-mid);
+    margin-bottom: 4px;
+  }
+
+  .sdg-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--kaze-dark);
+    margin-bottom: 6px;
+  }
+
+  .sdg-desc {
+    font-size: 13px;
+    color: var(--kaze-muted);
+    line-height: 1.55;
+  }
+
+  .acc-strengths {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 8px;
+  }
+
+  .strength-card {
+    background: var(--off-white);
+    border: 1px solid var(--kaze-border);
+    border-radius: 10px;
+    padding: 18px 18px;
+  }
+
+  .strength-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--kaze-green-light);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .strength-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--kaze-dark);
+    margin-bottom: 6px;
+  }
+
+  .strength-desc {
+    font-size: 13px;
+    color: var(--kaze-muted);
+    line-height: 1.6;
+  }
+
+  .toc-summary {
+    background: var(--kaze-green);
+    border-radius: 14px;
+    padding: 28px 28px;
+    margin-bottom: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .toc-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .toc-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #F4DE33;
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+
+  .toc-text {
+    font-size: 14px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.5;
+  }
+
+  /* ─── CLOSING CTA ─── */
+  .page-cta {
+    background: var(--kaze-dark);
+    padding: 80px 5%;
+    text-align: center;
+  }
+
+  .page-cta-inner {
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  .page-cta h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--white);
+    margin-bottom: 16px;
+    line-height: 1.2;
+    letter-spacing: -0.4px;
+  }
+
+  .page-cta p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 36px;
+    line-height: 1.75;
+  }
+
+  .cta-btn-group {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-white {
+    background: var(--white);
+    color: var(--kaze-dark);
+    padding: 13px 28px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-white:hover { background: var(--kaze-green-light); }
+
+  .btn-green-ghost {
+    background: transparent;
+    color: #F4DE33;
+    padding: 13px 28px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1.5px solid rgba(244,222,51,0.35);
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-green-ghost:hover { border-color: #F4DE33; color: var(--white); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #0A1C12;
+    padding: 48px 5% 32px;
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .footer-brand-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .footer-tagline {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.7;
+    max-width: 260px;
+  }
+
+  .footer-address {
+    margin-top: 20px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+    line-height: 1.8;
+  }
+
+  .footer-col-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 16px;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-links a {
+    text-decoration: none;
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: #F4DE33; }
+
+  .footer-bottom {
+    padding-top: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-legal {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  .footer-email a {
+    font-size: 13px;
+    color: #F4DE33;
+    text-decoration: none;
+  }
+
+  /* ─── FADE ANIMATIONS ─── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a class="nav-logo" href="kaze-website.html">
+    <img src="data:image/png;base64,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csN8gnofD7eK7mngnLHuw7quldpGU4Ri9tpLTlccclJVsLY6U03XMc2Pd5t0I0HDTXuUFs+z3ZTLforRilJBb62vO4Oqt/UCQtBIBIA8dNe9c17R83u+d3mG53aOnifDAIY46drgwDUnXQknUk/AKDs1wqbTd6O6Ubg2opJmTRE8t5pBGvhwUKn/AEi36PbK9weQbgHs36Yt5L2k1Q8W7QLeWbLW+lfjxt+b0t8hj0iukADyB/mx6NPvbu/FafsE2bxYbZDfbrCJb3VxbxDRvGnjI16tv6x7fd2ccK2i7V73nNogt12ttribBOJo5IGPD2kAjTi4jQ6qyxdInMY4mRttVj0a0NGsUvZ++vtTpurS6ZFRttcXDs8wP459/JfI6imbUOlP9fK++2C07UM9yEz/ANlLlDa6YltHTnd4Dte7j6R+HJZ1fcAzKx2yW53bH6uko4iA+V+7o3UgDke8haB+UZmX1VY/spfxqEznbPkuXYzU2C4W+1Q01QWF74I3h43XBw01eRzHcp+nt1an4cPBY2MWBsTe3XrzXjOaZ+5+4ly3DYdDJUdH6ip4W78stNWMY3vJllAC5/8Akf2j/wCmJ/to/wASkcI205LiWMUmP2+32qWmpd/cfNHIXnee5510eBzcexTX5RmZfVVj+yl/GoUFFq9FUzvp2NIkcTk+Jt1HevV8tLNGxryQWi2FQck2eZjjlrdc71ZJaSka4MMjpGEAnkOBJVWWj5/thyLM8dfY7lQWuGnfIyQugY8P1adRzcR8FnC02nvq3RXq2gOv05WVfOIg7/ESR4oiIpy8URERERERERERF6aK4V1FveSVc0Ad6QY8jVfipqqmqfv1NRLM7ve8u+9fFFzsbfdbK52NvutlERF0ukRERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERF//2Q==" alt="Kaze logo" style="height:83px; width:auto; display:block;">
+  </a>
+  <ul class="nav-links">
+    <li><a href="kaze-website.html#about">The Challenge</a></li>
+    <li><a href="kaze-website.html#how-it-works">Our Model</a></li>
+    <li><a href="kaze-website.html#technologies">Technologies</a></li>
+    <li><a href="kaze-website.html#vision">Our Vision</a></li>
+    <li><a href="kaze-website.html#approach">Our Work</a></li>
+    <li><a href="kaze-website.html#team">Our Team</a></li>
+    <li><a href="kaze-website.html#contact" class="nav-cta">Get in touch</a></li>
+  </ul>
+</nav>
+
+<!-- VISION / MISSION / OBJECTIVE -->
+<section class="vmo-section">
+  <div class="vmo-inner">
+    <div class="fade-up">
+      <div class="breadcrumb" style="margin-bottom: 20px;">
+        <a href="kaze-website.html">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-current">About Us</span>
+      </div>
+      <p class="section-label">Our north star</p>
+      <h2 class="section-title">Vision, Mission & Objective</h2>
+    </div>
+    <div class="vmo-grid fade-up">
+      <div class="vmo-card vision">
+        <div class="vmo-tag">Vision</div>
+        <p class="vmo-text">A Carbon-Neutral World Where Global Warming is Eliminated and Nature and Our Way of Life is Preserved</p>
+      </div>
+      <div class="vmo-card mission">
+        <div class="vmo-tag">Mission</div>
+        <p class="vmo-text">Empowering Developing Nations with Socially Impactful Funding for Renewable Energy Transitions</p>
+      </div>
+      <div class="vmo-card objective">
+        <div class="vmo-tag">Objective</div>
+        <p class="vmo-text">Awakening Global Community Participation in a Socially Impactful Fund to Support Developing Countries in Renewable Energy Transition</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT US -->
+<section class="about-section">
+  <div class="about-inner">
+    <div class="fade-up">
+      <p class="section-label">About us</p>
+      <h2 class="section-title">We turn underserved renewable energy needs into structured impact projects</h2>
+    </div>
+    <div class="about-layout fade-up">
+      <div class="about-text">
+        <p>We created Kaze because we believe that developing countries should not be left behind in the global renewable energy transition simply because conventional financing is too expensive, technologies are difficult to access, or projects are not structured in a way that investors and funders can support.</p>
+        <p>Across many developing markets, the need for renewable energy is clear. Rural communities need cleaner and more reliable power. Schools need electricity to support learning and digital access. Clinics need energy resilience. Local enterprises need affordable power to grow.</p>
+        <p>Yet many of these needs remain unmet — <strong>not because the technology doesn't exist</strong>, but because projects are not properly originated, structured, financed, implemented and monitored.</p>
+        <p>We are building an impact platform that brings together host-country project sponsors, socially conscious funders, green technology providers, reputable contractors and implementation partners. Our role is to convert renewable energy needs into projects that are financeable, buildable and measurable.</p>
+        <p>We do not see Kaze as merely a funding platform. <strong>We see Kaze as a project conversion platform</strong> for renewable energy and green technology deployment in developing countries.</p>
+      </div>
+      <div>
+        <div class="conversion-flow">
+          <p class="flow-title">The Kaze conversion pathway</p>
+
+          <div class="flow-step">
+            <div class="flow-dot"></div>
+            <div class="flow-step-label">Unmet energy need</div>
+          </div>
+          <div class="flow-arrow">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3v10M4 9l4 4 4-4"/></svg>
+          </div>
+          <div class="flow-step">
+            <div class="flow-dot"></div>
+            <div class="flow-step-label">Structured renewable energy project</div>
+          </div>
+          <div class="flow-arrow">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3v10M4 9l4 4 4-4"/></svg>
+          </div>
+          <div class="flow-step">
+            <div class="flow-dot"></div>
+            <div class="flow-step-label">Fundable investment opportunity</div>
+          </div>
+          <div class="flow-arrow">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3v10M4 9l4 4 4-4"/></svg>
+          </div>
+          <div class="flow-step">
+            <div class="flow-dot"></div>
+            <div class="flow-step-label">Implemented & impact-reported project</div>
+          </div>
+
+          <div class="platform-callout">
+            <strong>From energy need to investable project.</strong>
+            Our ambition is to help create a more inclusive, practical and accountable energy transition, where capital, technology and local needs are brought together in a way that benefits host communities and gives investors confidence.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLAPSIBLE DEEP-DIVE SECTIONS -->
+<section class="collapsible-section">
+  <div class="collapsible-inner">
+    <div class="fade-up">
+      <p class="section-label">Deep dive</p>
+      <h2 class="section-title">How Kaze works</h2>
+      <p class="section-lead">Explore our operating model, platform strategy, theory of change, SDG alignment, and investor proposition.</p>
+    </div>
+
+    <div class="accordion fade-up">
+
+      <!-- WHO WE ARE -->
+      <div class="accordion-item open" id="acc-who">
+        <button class="accordion-trigger" onclick="toggleAccordion('acc-who')">
+          <div class="accordion-trigger-left">
+            <div class="accordion-icon">
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="7" r="3.5"/><path d="M2 16c0-3.5 3.1-6 7-6s7 2.5 7 6"/></svg>
+            </div>
+            <div>
+              <div class="accordion-title">Who we are</div>
+              <div class="accordion-subtitle">Five stakeholder groups, one integrated platform</div>
+            </div>
+          </div>
+          <div class="accordion-chevron">
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4.5l5 5 5-5"/></svg>
+          </div>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <div class="acc-prose">
+              <p>We are an impact-oriented renewable energy and green technology platform, operating at the intersection of climate finance, project structuring, technology aggregation, implementation partnerships, community development and impact reporting.</p>
+              <p>Our platform is designed to connect five key stakeholder groups:</p>
+            </div>
+            <div class="acc-stakeholders" style="margin-top: 20px;">
+              <div class="stakeholder-card">
+                <div class="stakeholder-name">Host-Country Sponsors</div>
+                <div class="stakeholder-desc">Local authorities, community institutions, schools, clinics, NGOs and project owners with real renewable energy needs but barriers to affordable financing.</div>
+              </div>
+              <div class="stakeholder-card">
+                <div class="stakeholder-name">Funders & Investors</div>
+                <div class="stakeholder-desc">Impact investors, corporate sponsors, philanthropic funders, family offices and catalytic capital providers seeking measurable environmental and social outcomes.</div>
+              </div>
+              <div class="stakeholder-card">
+                <div class="stakeholder-name">Green Technology Providers</div>
+                <div class="stakeholder-desc">Providers of solar panels, battery storage, wind energy, hydropower systems, connectivity infrastructure and other enabling technologies.</div>
+              </div>
+              <div class="stakeholder-card">
+                <div class="stakeholder-name">Contractors & Implementation Partners</div>
+                <div class="stakeholder-desc">EPC contractors, O&M providers, local installers, technical consultants, legal advisors and community engagement partners.</div>
+              </div>
+            </div>
+            <div class="stakeholder-card" style="margin-top: 14px; background: var(--kaze-green-pale); border-color: var(--kaze-green-light);">
+              <div class="stakeholder-name">Communities & Beneficiaries</div>
+              <div class="stakeholder-desc">The people, institutions and local ecosystems that ultimately need access to cleaner, more reliable and more affordable energy — the reason the platform exists.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WHAT WE DO -->
+      <div class="accordion-item" id="acc-what">
+        <button class="accordion-trigger" onclick="toggleAccordion('acc-what')">
+          <div class="accordion-trigger-left">
+            <div class="accordion-icon">
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="14" height="12" rx="2"/><path d="M6 7h6M6 10h4"/></svg>
+            </div>
+            <div>
+              <div class="accordion-title">What we do</div>
+              <div class="accordion-subtitle">Six core functions — from origination to impact reporting</div>
+            </div>
+          </div>
+          <div class="accordion-chevron">
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4.5l5 5 5-5"/></svg>
+          </div>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <div class="acc-prose">
+              <p>We help developing countries turn renewable energy needs into investable, executable and measurable projects. Our work begins when a host-country stakeholder approaches us with a specific energy problem — and ends with transparent impact reporting against defined indicators.</p>
+            </div>
+            <div class="acc-strengths" style="margin-top: 20px;">
+              <div class="strength-card">
+                <div class="strength-num">01</div>
+                <div class="strength-title">Project Origination</div>
+                <div class="strength-desc">We receive renewable energy and green technology needs from developing country stakeholders.</div>
+              </div>
+              <div class="strength-card">
+                <div class="strength-num">02</div>
+                <div class="strength-title">Project Qualification</div>
+                <div class="strength-desc">We screen for sponsor credibility, need severity, technical feasibility, risk profile and impact potential.</div>
+              </div>
+              <div class="strength-card">
+                <div class="strength-num">03</div>
+                <div class="strength-title">Project Structuring</div>
+                <div class="strength-desc">We convert host-country needs into concept notes, financial assumptions, delivery models and funding propositions.</div>
+              </div>
+              <div class="strength-card">
+                <div class="strength-num">04</div>
+                <div class="strength-title">Technology Aggregation</div>
+                <div class="strength-desc">We match projects with suitable green technologies: solar, wind, hydropower, battery storage, connectivity or hybrid solutions.</div>
+              </div>
+              <div class="strength-card">
+                <div class="strength-num">05</div>
+                <div class="strength-title">Funding & Investor Matching</div>
+                <div class="strength-desc">We match structured projects with suitable capital providers, including impact investors, corporate sponsors and philanthropic funders.</div>
+              </div>
+              <div class="strength-card">
+                <div class="strength-num">06</div>
+                <div class="strength-title">Impact Reporting</div>
+                <div class="strength-desc">We track and communicate project outcomes — energy generated, beneficiaries supported, emissions avoided, community benefits.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HOW WE WORK -->
+      <div class="accordion-item" id="acc-how">
+        <button class="accordion-trigger" onclick="toggleAccordion('acc-how')">
+          <div class="accordion-trigger-left">
+            <div class="accordion-icon">
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2v4M9 12v4M2 9h4M12 9h4"/><circle cx="9" cy="9" r="3"/></svg>
+            </div>
+            <div>
+              <div class="accordion-title">How we work</div>
+              <div class="accordion-subtitle">A 10-step demand-led operating model</div>
+            </div>
+          </div>
+          <div class="accordion-chevron">
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4.5l5 5 5-5"/></svg>
+          </div>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <div class="acc-prose">
+              <p>Our operating model is demand-led. We begin with real host-country needs, not with a generic investment product. Our workflow is designed to protect investors, support host-country beneficiaries, and ensure that projects are not funded before they are properly understood.</p>
+            </div>
+            <div class="acc-steps" style="margin-top: 24px;">
+              <div class="acc-step">
+                <div class="acc-step-num">1</div>
+                <div class="acc-step-body">
+                  <div class="acc-step-title">Host-Country Project Intake</div>
+                  <p class="acc-step-text">A host-country sponsor approaches us with a renewable energy or green technology need — capturing location, sponsor profile, beneficiary group, current energy challenge and financing constraints.</p>
+                </div>
+              </div>
+              <div class="acc-step">
+                <div class="acc-step-num">2</div>
+                <div class="acc-step-body">
+                  <div class="acc-step-title">Initial Screening</div>
+                  <p class="acc-step-text">We assess sponsor credibility, seriousness of need, basic technical feasibility, funding suitability, social impact potential and country context. Projects that do not meet minimum requirements are declined or parked.</p>
+                </div>
+              </div>
+              <div class="acc-step">
+                <div class="acc-step-num">3</div>
+                <div class="acc-step-body">
+                  <div class="acc-step-title">Problem-to-Project Conversion</div>
+                  <p class="acc-step-text">We translate the host-country request into a structured project concept, defining scope, estimated energy needs, capital requirements, beneficiary profile, implementation logic and expected impact outcomes.</p>
+                </div>
+              </div>
+              <div class="acc-step">
+                <div class="acc-step-num">4</div>
+                <div class="acc-step-body">
+                  <div class="acc-step-title">Solution Design & Technology Matching</div>
+                  <p class="acc-step-text">We identify the most appropriate technology configuration — solar, battery storage, micro-hydropower, wind, connectivity or hybrid. Our principle is technology fit, not technology push.</p>
+                </div>
+              </div>
+              <div class="acc-step">
+                <div class="acc-step-num">5</div>
+                <div class="acc-step-body">
+                  <div class="acc-step-title">Contractor & Implementation Partner Matching</div>
+                  <p class="acc-step-text">We identify reputable EPC contractors, O&M providers, local installers, technical and legal advisors, and community engagement partners to ensure the project is buildable and maintainable.</p>
+                </div>
+              </div>
+              <div class="acc-step">
+                <div class="acc-step-num">6</div>
+                <div class="acc-step-body">
+                  <div class="acc-step-title">Financing Structure</div>
+                  <p class="acc-step-text">We develop a suitable financing model: concessional finance, blended finance, corporate sponsorship, philanthropic funding, carbon-credit-supported financing, community benefit models or SPV structures.</p>
+                </div>
+              </div>
+              <div class="acc-step">
+                <div class="acc-step-num">7</div>
+                <div class="acc-step-body">
+                  <div class="acc-step-title">Funder or Investor Matching</div>
+                  <p class="acc-step-text">We present a qualified project with clear capital needs, governance arrangements, technology partners, implementation logic, risk controls and measurable impact outcomes — not a vague social cause.</p>
+                </div>
+              </div>
+              <div class="acc-step">
+                <div class="acc-step-num">8</div>
+                <div class="acc-step-body">
+                  <div class="acc-step-title">Governance & Approval</div>
+                  <p class="acc-step-text">Before capital is committed, the project undergoes technical and financial due diligence, legal review, environmental and social safeguards, anti-bribery checks and community consent review.</p>
+                </div>
+              </div>
+              <div class="acc-step">
+                <div class="acc-step-num">9</div>
+                <div class="acc-step-body">
+                  <div class="acc-step-title">Implementation & Milestone-Based Disbursement</div>
+                  <p class="acc-step-text">Capital is released against agreed milestones — feasibility, site confirmation, permits, engineering, equipment, installation, commissioning and operations handover — reducing execution risk and improving accountability.</p>
+                </div>
+              </div>
+              <div class="acc-step" style="padding-bottom: 0;">
+                <div class="acc-step-num">10</div>
+                <div class="acc-step-body">
+                  <div class="acc-step-title">Impact Reporting & Long-Term Relationship</div>
+                  <p class="acc-step-text">After implementation, we monitor and report energy generated, system uptime, households supported, diesel displaced, CO₂ equivalent avoided, local jobs created and community satisfaction — creating trusted, verified and repeatable impact evidence.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- THEORY OF CHANGE -->
+      <div class="accordion-item" id="acc-toc">
+        <button class="accordion-trigger" onclick="toggleAccordion('acc-toc')">
+          <div class="accordion-trigger-left">
+            <div class="accordion-icon">
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9s2-5 6-5 6 5 6 5-2 5-6 5-6-5-6-5z"/><circle cx="9" cy="9" r="2"/></svg>
+            </div>
+            <div>
+              <div class="accordion-title">Our theory of change</div>
+              <div class="accordion-subtitle">From fragmented need to platform flywheel</div>
+            </div>
+          </div>
+          <div class="accordion-chevron">
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4.5l5 5 5-5"/></svg>
+          </div>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <div class="acc-prose">
+              <p>Developing countries do not lack renewable energy needs. They often lack the affordable finance, suitable technologies, credible implementation partners and structured project mechanisms required to turn those needs into successful projects.</p>
+              <p>Many high-impact renewable energy projects fail to progress because they remain trapped at the idea stage — not for lack of will, but for lack of an orchestration layer. Kaze was created to connect these fragmented parts.</p>
+            </div>
+            <div class="toc-summary" style="margin-top: 24px;">
+              <div class="toc-item">
+                <div class="toc-dot"></div>
+                <div class="toc-text">Host-country project demand</div>
+              </div>
+              <div class="toc-item">
+                <div class="toc-dot"></div>
+                <div class="toc-text">Socially conscious capital</div>
+              </div>
+              <div class="toc-item">
+                <div class="toc-dot"></div>
+                <div class="toc-text">Green technologies & partners</div>
+              </div>
+              <div class="toc-item">
+                <div class="toc-dot"></div>
+                <div class="toc-text">Project structuring capability</div>
+              </div>
+              <div class="toc-item">
+                <div class="toc-dot"></div>
+                <div class="toc-text">Governance & risk management</div>
+              </div>
+              <div class="toc-item">
+                <div class="toc-dot"></div>
+                <div class="toc-text">Impact measurement & reporting</div>
+              </div>
+            </div>
+            <div class="acc-prose" style="margin-top: 20px;">
+              <p><strong>The flywheel:</strong> More host-country sponsors bring real needs → more qualified needs become structured projects → more structured projects create funder confidence → more funder confidence attracts better partners → more successful projects generate stronger impact evidence → stronger evidence builds greater trust → greater trust attracts more sponsors and funders.</p>
+            </div>
+            <div style="background: var(--kaze-green-pale); border: 1px solid var(--kaze-green-light); border-radius: 10px; padding: 18px 20px; margin-top: 16px;">
+              <p style="font-size: 14px; color: var(--kaze-text); font-weight: 600; margin-bottom: 6px;">Long-term intended outcomes include:</p>
+              <p style="font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.7;">Improved access to clean energy · Reduced fossil fuel dependence · Lower barriers to renewable adoption · Improved access to education and healthcare · Strengthened local maintenance capacity · Greater investor confidence in developing-country renewable projects · Transparent environmental and social impact reporting.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PLATFORM STRATEGY -->
+      <div class="accordion-item" id="acc-platform">
+        <button class="accordion-trigger" onclick="toggleAccordion('acc-platform')">
+          <div class="accordion-trigger-left">
+            <div class="accordion-icon">
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="6" height="6" rx="1.5"/><rect x="10" y="2" width="6" height="6" rx="1.5"/><rect x="2" y="10" width="6" height="6" rx="1.5"/><rect x="10" y="10" width="6" height="6" rx="1.5"/></svg>
+            </div>
+            <div>
+              <div class="accordion-title">Our platform strategy</div>
+              <div class="accordion-subtitle">Five layers, demand-led, repeatable</div>
+            </div>
+          </div>
+          <div class="accordion-chevron">
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4.5l5 5 5-5"/></svg>
+          </div>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <div class="acc-prose">
+              <p>Our platform strategy is demand-led. We start with the needs of host-country sponsors and communities, then convert those needs into structured projects that funders, investors, technology providers and contractors can support. This creates a repeatable and scalable platform structure.</p>
+            </div>
+            <div class="acc-platform-layers" style="margin-top: 20px;">
+              <div class="platform-layer">
+                <div class="layer-tag">Demand</div>
+                <div class="layer-desc">Host countries and local sponsors submit renewable energy needs — the starting point for every project on the platform.</div>
+              </div>
+              <div class="platform-layer">
+                <div class="layer-tag">Structuring</div>
+                <div class="layer-desc">We qualify and convert needs into project concepts with clear scope, capital requirements and delivery models.</div>
+              </div>
+              <div class="platform-layer">
+                <div class="layer-tag">Solution</div>
+                <div class="layer-desc">We match suitable green technologies and implementation partners to each structured project opportunity.</div>
+              </div>
+              <div class="platform-layer">
+                <div class="layer-tag">Capital</div>
+                <div class="layer-desc">We match structured projects with funders, investors and sponsors, presenting investable opportunities not vague social causes.</div>
+              </div>
+              <div class="platform-layer">
+                <div class="layer-tag">Impact</div>
+                <div class="layer-desc">We report project performance and environmental and social outcomes, building trusted and repeatable impact evidence.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SDGs -->
+      <div class="accordion-item" id="acc-sdg">
+        <button class="accordion-trigger" onclick="toggleAccordion('acc-sdg')">
+          <div class="accordion-trigger-left">
+            <div class="accordion-icon">
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="9" r="7"/><path d="M9 5v4l3 2"/></svg>
+            </div>
+            <div>
+              <div class="accordion-title">UN Sustainable Development Goals alignment</div>
+              <div class="accordion-subtitle">Primary and supporting SDG contributions</div>
+            </div>
+          </div>
+          <div class="accordion-chevron">
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4.5l5 5 5-5"/></svg>
+          </div>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <div class="acc-prose">
+              <p>We do not treat SDG alignment as a branding exercise. We see it as a way to structure, monitor and communicate the development value of each project. For every project, our intention is to identify the relevant SDGs, define measurable indicators and report progress over time.</p>
+            </div>
+            <p style="font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--kaze-green-mid); margin: 20px 0 12px;">Primary SDG alignment</p>
+            <div class="acc-sdg-grid">
+              <div class="sdg-card">
+                <div class="sdg-num">SDG 7</div>
+                <div class="sdg-title">Affordable and Clean Energy</div>
+                <div class="sdg-desc">We support renewable energy access for communities, institutions and project owners in developing countries.</div>
+              </div>
+              <div class="sdg-card">
+                <div class="sdg-num">SDG 9</div>
+                <div class="sdg-title">Industry, Innovation & Infrastructure</div>
+                <div class="sdg-desc">We enable sustainable infrastructure through technology aggregation, project structuring and implementation partnerships.</div>
+              </div>
+              <div class="sdg-card">
+                <div class="sdg-num">SDG 11</div>
+                <div class="sdg-title">Sustainable Cities & Communities</div>
+                <div class="sdg-desc">We support communities with cleaner, more reliable and more resilient energy systems.</div>
+              </div>
+              <div class="sdg-card">
+                <div class="sdg-num">SDG 13</div>
+                <div class="sdg-title">Climate Action</div>
+                <div class="sdg-desc">We support renewable energy deployment and the reduction of fossil fuel dependence in developing markets.</div>
+              </div>
+            </div>
+            <p style="font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--kaze-green-mid); margin: 20px 0 12px;">Supporting SDG alignment</p>
+            <div class="acc-sdg-grid">
+              <div class="sdg-card" style="background: var(--white);">
+                <div class="sdg-num">SDG 4</div>
+                <div class="sdg-title">Quality Education</div>
+                <div class="sdg-desc">Energy access supports schools, digital learning, lighting and internet connectivity.</div>
+              </div>
+              <div class="sdg-card" style="background: var(--white);">
+                <div class="sdg-num">SDG 3</div>
+                <div class="sdg-title">Good Health & Well-Being</div>
+                <div class="sdg-desc">Energy resilience supports clinics, medical refrigeration, lighting and emergency response systems.</div>
+              </div>
+              <div class="sdg-card" style="background: var(--white);">
+                <div class="sdg-num">SDG 8</div>
+                <div class="sdg-title">Decent Work & Economic Growth</div>
+                <div class="sdg-desc">Renewable energy access can enable local enterprise, productive use of energy and local technical jobs.</div>
+              </div>
+              <div class="sdg-card" style="background: var(--white);">
+                <div class="sdg-num">SDG 17</div>
+                <div class="sdg-title">Partnerships for the Goals</div>
+                <div class="sdg-desc">Our platform model is built around partnerships between funders, sponsors, technology providers, contractors and communities.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GRI REPORTING -->
+      <div class="accordion-item" id="acc-gri">
+        <button class="accordion-trigger" onclick="toggleAccordion('acc-gri')">
+          <div class="accordion-trigger-left">
+            <div class="accordion-icon">
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5h12M3 9h8M3 13h10"/></svg>
+            </div>
+            <div>
+              <div class="accordion-title">GRI-aligned impact reporting</div>
+              <div class="accordion-subtitle">Evidence-based reporting, not narrative claims</div>
+            </div>
+          </div>
+          <div class="accordion-chevron">
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4.5l5 5 5-5"/></svg>
+          </div>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <div class="acc-prose">
+              <p>We intend to support transparent impact reporting using a structured approach aligned to the Global Reporting Initiative (GRI) Standards where relevant. For investors and funders, impact should not depend only on narrative claims — it should be supported by clear indicators, evidence and reporting discipline.</p>
+            </div>
+            <table class="acc-table" style="margin-top: 20px;">
+              <thead>
+                <tr>
+                  <th>Reporting area</th>
+                  <th>GRI alignment</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Organisational profile and activities</td><td>GRI 2: General Disclosures</td></tr>
+                <tr><td>Material impacts</td><td>GRI 3: Material Topics</td></tr>
+                <tr><td>Economic value & indirect economic impacts</td><td>GRI 201 and GRI 203</td></tr>
+                <tr><td>Energy generation and energy use</td><td>GRI 302: Energy</td></tr>
+                <tr><td>Emissions avoided or reduced</td><td>GRI 305: Emissions</td></tr>
+                <tr><td>Local community engagement</td><td>GRI 413: Local Communities</td></tr>
+                <tr><td>Procurement and contractor standards</td><td>GRI 204, GRI 308 and GRI 414</td></tr>
+                <tr><td>Occupational health and safety during implementation</td><td>GRI 403</td></tr>
+              </tbody>
+            </table>
+            <div class="acc-prose" style="margin-top: 20px;">
+              <p>For each project we aim to report: what was built, who benefited, how much energy was generated, what emissions were potentially avoided, how the local community was engaged, what local capacity was built, what risks were managed, and what data was used to support the claims.</p>
+              <p>This allows us to move from <strong>storytelling to evidence-based impact reporting</strong> — giving funders and investors confidence that their capital is linked to measurable environmental and social outcomes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INVESTOR PROPOSITION -->
+      <div class="accordion-item" id="acc-investor">
+        <button class="accordion-trigger" onclick="toggleAccordion('acc-investor')">
+          <div class="accordion-trigger-left">
+            <div class="accordion-icon">
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13l4-4 3 3 5-6"/><circle cx="15" cy="5" r="2"/></svg>
+            </div>
+            <div>
+              <div class="accordion-title">Our investor proposition</div>
+              <div class="accordion-subtitle">Five strengths. A distinctive platform position.</div>
+            </div>
+          </div>
+          <div class="accordion-chevron">
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4.5l5 5 5-5"/></svg>
+          </div>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <div class="acc-prose">
+              <p>We offer investors and funders access to a curated pipeline of renewable energy and green technology projects in developing countries. The opportunity is not simply to fund individual projects — it is to support a platform that can repeatedly originate, qualify, structure, finance, implement and report high-impact renewable energy projects.</p>
+            </div>
+            <div class="acc-strengths" style="margin-top: 20px;">
+              <div class="strength-card">
+                <div class="strength-num">01</div>
+                <div class="strength-title">Demand-led project origination</div>
+                <div class="strength-desc">We begin with real host-country needs, not speculative project ideas — ensuring capital addresses genuine energy challenges.</div>
+              </div>
+              <div class="strength-card">
+                <div class="strength-num">02</div>
+                <div class="strength-title">Structured project conversion</div>
+                <div class="strength-desc">We convert broad energy needs into defined project concepts that can be reviewed, funded and implemented with discipline.</div>
+              </div>
+              <div class="strength-card">
+                <div class="strength-num">03</div>
+                <div class="strength-title">Technology & contractor aggregation</div>
+                <div class="strength-desc">We bring together green technology providers and reputable contractors to improve implementation credibility and reduce execution risk.</div>
+              </div>
+              <div class="strength-card">
+                <div class="strength-num">04</div>
+                <div class="strength-title">Flexible financing logic</div>
+                <div class="strength-desc">We help structure different types of capital — concessional, blended, corporate sponsorship, philanthropic, and impact investment.</div>
+              </div>
+            </div>
+            <div class="strength-card" style="margin-top: 14px;">
+              <div class="strength-num">05</div>
+              <div class="strength-title">Measurable impact reporting</div>
+              <div class="strength-desc">We provide funders and investors with clear reporting on project outputs, outcomes and long-term community impact — from storytelling to evidence.</div>
+            </div>
+            <div style="background: var(--kaze-green); border-radius: 12px; padding: 24px 24px; margin-top: 20px;">
+              <p style="font-size: 16px; font-family: 'DM Serif Display', serif; color: white; line-height: 1.5; margin-bottom: 12px;">We are building the orchestration layer between host-country energy demand and global socially impactful capital.</p>
+              <p style="font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.7;">We are not just a funding platform. We are not just a technology marketplace. We are not just a project developer. We are building a platform that structures projects, manages ecosystems, reports outcomes and builds trust across borders.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end accordion -->
+  </div>
+</section>
+
+<!-- CLOSING CTA -->
+<section class="page-cta">
+  <div class="page-cta-inner fade-up">
+    <h2>Ready to explore the opportunity?</h2>
+    <p>Whether you are an investor, a project sponsor, a technology provider or a delivery partner — we would welcome a conversation about how we can work together.</p>
+    <div class="cta-btn-group">
+      <a href="mailto:contact@kazehub.io" class="btn-white">
+        Contact us
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="kaze-website.html" class="btn-green-ghost">Back to home</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name"><img src="data:image/png;base64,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csN8gnofD7eK7mngnLHuw7quldpGU4Ri9tpLTlccclJVsLY6U03XMc2Pd5t0I0HDTXuUFs+z3ZTLforRilJBb62vO4Oqt/UCQtBIBIA8dNe9c17R83u+d3mG53aOnifDAIY46drgwDUnXQknUk/AKDs1wqbTd6O6Ubg2opJmTRE8t5pBGvhwUKn/AEi36PbK9weQbgHs36Yt5L2k1Q8W7QLeWbLW+lfjxt+b0t8hj0iukADyB/mx6NPvbu/FafsE2bxYbZDfbrCJb3VxbxDRvGnjI16tv6x7fd2ccK2i7V73nNogt12ttribBOJo5IGPD2kAjTi4jQ6qyxdInMY4mRttVj0a0NGsUvZ++vtTpurS6ZFRttcXDs8wP459/JfI6imbUOlP9fK++2C07UM9yEz/ANlLlDa6YltHTnd4Dte7j6R+HJZ1fcAzKx2yW53bH6uko4iA+V+7o3UgDke8haB+UZmX1VY/spfxqEznbPkuXYzU2C4W+1Q01QWF74I3h43XBw01eRzHcp+nt1an4cPBY2MWBsTe3XrzXjOaZ+5+4ly3DYdDJUdH6ip4W78stNWMY3vJllAC5/8Akf2j/wCmJ/to/wASkcI205LiWMUmP2+32qWmpd/cfNHIXnee5510eBzcexTX5RmZfVVj+yl/GoUFFq9FUzvp2NIkcTk+Jt1HevV8tLNGxryQWi2FQck2eZjjlrdc71ZJaSka4MMjpGEAnkOBJVWWj5/thyLM8dfY7lQWuGnfIyQugY8P1adRzcR8FnC02nvq3RXq2gOv05WVfOIg7/ESR4oiIpy8URERERERERERF6aK4V1FveSVc0Ad6QY8jVfipqqmqfv1NRLM7ve8u+9fFFzsbfdbK52NvutlERF0ukRERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERF//2Q==" alt="Kaze logo" style="height:74px; width:auto; display:block;"></div>
+        <p class="footer-tagline">A social catalytic fund empowering developing nations to transition to renewable energy and green technologies.</p>
+        <p class="footer-address">
+          Solis Verde Holdings Pte. Ltd.<br>
+          3 Mount Elizabeth #14-06<br>
+          Mount Elizabeth Medical Centre<br>
+          Singapore 228510
+        </p>
+      </div>
+      <div>
+        <p class="footer-col-title">Company</p>
+        <ul class="footer-links">
+          <li><a href="kaze-about.html">About Us</a></li>
+          <li><a href="kaze-website.html#about">The Challenge</a></li>
+          <li><a href="kaze-website.html#vision">Vision & Mission</a></li>
+          <li><a href="kaze-website.html#team">Our Team</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Our Work</p>
+        <ul class="footer-links">
+          <li><a href="kaze-website.html#how-it-works">Our Model</a></li>
+          <li><a href="kaze-website.html#technologies">Technologies</a></li>
+          <li><a href="kaze-website.html#impact">Impact</a></li>
+          <li><a href="kaze-website.html#approach">How We Work</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Connect</p>
+        <ul class="footer-links">
+          <li><a href="kaze-website.html#contact">Contact Us</a></li>
+          <li><a href="mailto:contact@kazehub.io">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-legal">© 2026 Solis Verde Holdings Pte. Ltd. All rights reserved.</p>
+      <div class="footer-email"><a href="mailto:contact@kazehub.io">contact@kazehub.io</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  function toggleAccordion(id) {
+    const item = document.getElementById(id);
+    const isOpen = item.classList.contains('open');
+    item.classList.toggle('open', !isOpen);
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
